@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -21,6 +21,10 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://mqh-portfolio.vercel.app";
 
+export const viewport: Viewport = {
+  themeColor: "#030817",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteConfig.seo.title,
@@ -28,6 +32,13 @@ export const metadata: Metadata = {
   keywords: [...siteConfig.seo.keywords],
   authors: [{ name: siteConfig.fullName }],
   creator: siteConfig.fullName,
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
